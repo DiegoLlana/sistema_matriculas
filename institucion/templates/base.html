@@ -1,0 +1,549 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FastDevelopment{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
+
+    <style>
+        /* ==========================================================
+           Estilos compartidos · FastDevelopment (Gestión Escolar)
+           Misma paleta que el login. Claro / oscuro.
+           ========================================================== */
+        :root {
+            --font-ui: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+            --bg: #f6f7fb;
+            --surface: #ffffff;
+            --line: #e4e7ef;
+            --ink: #151a2d;
+            --ink-soft: #5f6780;
+
+            --accent: #3a4fe0;
+            --accent-hover: #2d3fc0;
+            --accent-ring: rgba(58, 79, 224, 0.22);
+            --accent-tint: rgba(58, 79, 224, 0.08);
+            --on-accent: #ffffff;
+
+            --panel-bg: #1a2252;
+            --muted-btn: #6b7390;
+            --danger-ink: #b02a37;
+
+            --bs-body-font-family: var(--font-ui);
+            --bs-body-bg: var(--bg);
+            --bs-body-color: var(--ink);
+            --bs-secondary-color: var(--ink-soft);
+            --bs-border-color: var(--line);
+        }
+
+        [data-bs-theme="dark"] {
+            --bg: #0d1017;
+            --surface: #151a24;
+            --line: #262d3b;
+            --ink: #eef0f7;
+            --ink-soft: #99a1b8;
+
+            --accent: #8493ff;
+            --accent-hover: #9ca8ff;
+            --accent-ring: rgba(132, 147, 255, 0.28);
+            --accent-tint: rgba(132, 147, 255, 0.12);
+            --on-accent: #0d1017;
+
+            --panel-bg: #121835;
+            --muted-btn: #3a4358;
+            --danger-ink: #fca5a5;
+
+            --bs-body-bg: var(--bg);
+            --bs-body-color: var(--ink);
+            --bs-secondary-color: var(--ink-soft);
+            --bs-border-color: var(--line);
+        }
+
+        /* ---------- Base ---------- */
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-ui);
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .app-main {
+            flex: 1;
+            padding-top: 2rem;
+            padding-bottom: 3rem;
+        }
+
+        /* ---------- Barra de navegación ---------- */
+
+        .app-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--line);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .app-nav .navbar {
+            padding: 0.65rem 0;
+        }
+
+        .app-nav .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+
+        .brand-mark {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            background-color: var(--accent-tint);
+            color: var(--accent);
+        }
+
+        .app-nav .navbar-nav {
+            gap: 0.15rem;
+        }
+
+        .app-nav .navbar-nav .nav-link {
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.925rem;
+            font-weight: 600;
+            color: var(--ink-soft);
+            transition: color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .app-nav .navbar-nav .nav-link:hover {
+            color: var(--ink);
+            background-color: var(--accent-tint);
+        }
+
+        .app-nav .navbar-nav .nav-link.active {
+            color: var(--accent);
+            background-color: var(--accent-tint);
+        }
+
+        @media (max-width: 991.98px) {
+            .app-nav .navbar-collapse {
+                padding-top: 0.75rem;
+            }
+        }
+
+        /* Botones de la derecha (tema, menú, salir) */
+        .icon-btn,
+        .logout-btn {
+            height: 2.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            background-color: transparent;
+            border: 1px solid var(--line);
+            color: var(--ink-soft);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .icon-btn {
+            width: 2.5rem;
+            padding: 0;
+            border-radius: 50%;
+        }
+
+        .logout-btn {
+            padding: 0 0.9rem;
+            border-radius: 10px;
+        }
+
+        .icon-btn:hover {
+            color: var(--ink);
+            border-color: var(--ink-soft);
+        }
+
+        .logout-btn:hover {
+            color: var(--danger-ink);
+            border-color: var(--danger-ink);
+        }
+
+        /* ---------- Títulos de sección (reutilizables) ---------- */
+
+        .section-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin: 0 0 1.25rem;
+        }
+
+        /* ---------- Componentes compartidos (páginas de gestión) ---------- */
+
+        .page-head {
+            margin-bottom: 1.5rem;
+        }
+
+        .page-title {
+            margin: 0 0 0.35rem;
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .page-subtitle {
+            margin: 0;
+            color: var(--ink-soft);
+        }
+
+        .panel-card {
+            padding: 1.5rem;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background-color: var(--surface);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        @media (min-width: 768px) {
+            .panel-card {
+                padding: 2rem;
+            }
+        }
+
+        .seg-tabs {
+            --bs-nav-link-color: var(--ink-soft);
+            --bs-nav-link-hover-color: var(--ink);
+            --bs-nav-pills-link-active-color: var(--ink);
+            --bs-nav-pills-link-active-bg: var(--surface);
+            display: flex;
+            gap: 0.25rem;
+            padding: 0.25rem;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background-color: var(--bg);
+        }
+
+        .seg-tabs .nav-link {
+            flex: 1;
+            text-align: center;
+            padding: 0.55rem 1rem;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 0.925rem;
+        }
+
+        .seg-tabs .nav-link.active {
+            color: var(--ink);
+            background-color: var(--surface);
+            box-shadow: 0 0 0 1px var(--line);
+        }
+
+        .form-label {
+            margin-bottom: 0.4rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .form-control,
+        .form-select {
+            padding: 0.65rem 0.85rem;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background-color: var(--surface);
+            color: var(--ink);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--accent);
+            background-color: var(--surface);
+            color: var(--ink);
+            box-shadow: 0 0 0 4px var(--accent-ring);
+        }
+
+        .form-control::placeholder {
+            color: var(--ink-soft);
+            opacity: 0.55;
+        }
+
+        .field-hint {
+            margin: 0.4rem 0 0;
+            font-size: 0.8rem;
+            color: var(--ink-soft);
+        }
+
+        .btn-accent {
+            --bs-btn-color: var(--on-accent);
+            --bs-btn-bg: var(--accent);
+            --bs-btn-border-color: var(--accent);
+            --bs-btn-hover-color: var(--on-accent);
+            --bs-btn-hover-bg: var(--accent-hover);
+            --bs-btn-hover-border-color: var(--accent-hover);
+            --bs-btn-active-color: var(--on-accent);
+            --bs-btn-active-bg: var(--accent-hover);
+            --bs-btn-active-border-color: var(--accent-hover);
+            padding: 0.6rem 1.25rem;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .alert-notice,
+        .alert-error {
+            border: none;
+            border-radius: 12px;
+            font-size: 0.9rem;
+        }
+
+        .alert-notice {
+            background-color: var(--accent-tint);
+            color: var(--accent);
+        }
+
+        .alert-error {
+            background-color: rgba(220, 53, 69, 0.08);
+            color: var(--danger-ink);
+        }
+
+        [data-bs-theme="dark"] .alert-error {
+            background-color: rgba(248, 113, 113, 0.1);
+        }
+
+        .data-table {
+            --bs-table-bg: transparent;
+            --bs-table-color: var(--ink);
+            --bs-table-border-color: var(--line);
+            --bs-table-hover-bg: var(--accent-tint);
+            --bs-table-hover-color: var(--ink);
+            margin: 0;
+            font-size: 0.925rem;
+        }
+
+        .data-table th {
+            padding: 0.75rem 1rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--ink-soft);
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 0.85rem 1rem;
+        }
+
+        .data-table a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .data-table a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-icon-danger {
+            width: 2.25rem;
+            height: 2.25rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--ink-soft);
+            transition: color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .btn-icon-danger:hover {
+            color: var(--danger-ink);
+            border-color: var(--danger-ink);
+        }
+
+        .empty-state {
+            padding: 2.5rem 1rem;
+            text-align: center;
+            color: var(--ink-soft);
+        }
+
+        /* ---------- Pie de página ---------- */
+
+        .app-footer {
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--line);
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--ink-soft);
+        }
+
+        /* ---------- SweetAlert2 con la paleta del sistema ---------- */
+
+        .swal2-popup {
+            font-family: var(--font-ui);
+            border-radius: 16px;
+        }
+
+        .swal2-styled.swal2-confirm,
+        .swal2-styled.swal2-cancel {
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .swal2-styled.swal2-confirm {
+            color: var(--on-accent);
+        }
+
+        /* ---------- Accesibilidad ---------- */
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+
+    <script>
+        // Tema guardado (misma clave que el login, así se mantiene entre pantallas)
+        (() => {
+            const savedTheme = localStorage.getItem('loginTheme') || 'light';
+            document.documentElement.setAttribute('data-bs-theme', savedTheme);
+        })();
+
+        const CerrarSesion = () => {
+            const css = getComputedStyle(document.documentElement);
+            const v = (name) => css.getPropertyValue(name).trim();
+
+            Swal.fire({
+                title: "¿Cerrar sesión?",
+                text: "Tendrá que ingresar nuevamente con su RUT.",
+                icon: "question",
+                showCancelButton: true,
+                reverseButtons: true,
+                confirmButtonText: "Sí, cerrar",
+                cancelButtonText: "Cancelar",
+                background: v('--surface'),
+                color: v('--ink'),
+                confirmButtonColor: v('--accent'),
+                cancelButtonColor: v('--muted-btn')
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = '/logout';
+                }
+            });
+        };
+    </script>
+</head>
+
+<body>
+    <header class="app-nav">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="/menu_administrador">
+                    <span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+                    <span>FastDevelopment</span>
+                </a>
+
+                <div class="d-flex align-items-center gap-2 ms-auto ms-lg-0 order-lg-3">
+                    <button type="button" id="themeToggle" class="icon-btn" aria-label="Cambiar tema claro u oscuro"
+                        title="Cambiar tema">
+                        <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+                    </button>
+                    <button type="button" class="logout-btn" onclick="CerrarSesion()">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span class="d-none d-sm-inline">Cerrar sesión</span>
+                    </button>
+                    <button type="button" class="icon-btn d-lg-none" data-bs-toggle="collapse"
+                        data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false"
+                        aria-label="Abrir menú">
+                        <i class="bi bi-list fs-5"></i>
+                    </button>
+                </div>
+
+                <div class="collapse navbar-collapse order-lg-2" id="navMenu">
+                    {# Otros roles (docente, apoderado, etc.) pueden sobrescribir este bloque #}
+                    {% block nav_links %}
+                    <ul class="navbar-nav ms-lg-4 me-auto">
+                        <li class="nav-item"><a href="/menu_administrador"
+                                class="nav-link {% if request.path == '/menu_administrador' %}active{% endif %}">Inicio</a></li>
+                        <li class="nav-item"><a href="/gestion_funcionarios"
+                                class="nav-link {% if '/gestion_funcionarios' in request.path %}active{% endif %}">Funcionarios</a></li>
+                        <li class="nav-item"><a href="/gestion_matriculas"
+                                class="nav-link {% if '/gestion_matriculas' in request.path %}active{% endif %}">Matrículas</a></li>
+                        <li class="nav-item"><a href="/gestion_cursos"
+                                class="nav-link {% if '/gestion_cursos' in request.path %}active{% endif %}">Cursos</a></li>
+                        <li class="nav-item"><a href="/historial_adm"
+                                class="nav-link {% if '/historial_adm' in request.path %}active{% endif %}">Historial</a></li>
+                        <li class="nav-item"><a href="/perfil_adm"
+                                class="nav-link {% if '/perfil_adm' in request.path %}active{% endif %}">Perfil</a></li>
+                    </ul>
+                    {% endblock %}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container app-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="app-footer">
+        <div class="container">Desarrollado por Jordan Fernández y Diego Orellana</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script>
+        const htmlEl = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+
+        const syncThemeIcon = (theme) => {
+            themeIcon.className = theme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
+        };
+
+        syncThemeIcon(htmlEl.getAttribute('data-bs-theme'));
+
+        themeToggle.addEventListener('click', () => {
+            const nextTheme = htmlEl.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+            htmlEl.setAttribute('data-bs-theme', nextTheme);
+            localStorage.setItem('loginTheme', nextTheme);
+            syncThemeIcon(nextTheme);
+        });
+    </script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+
+</html>

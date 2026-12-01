@@ -1,0 +1,22 @@
+{% extends 'base-auth.html' %}
+
+{% block title %}Ayuda · Olvidó su contraseña{% endblock %}
+
+{% block panel_text %}Si necesita recuperar el acceso, un administrador puede ayudarle.{% endblock %}
+
+{% block content %}
+<span class="brand-mark d-lg-none"><i class="bi bi-life-preserver"></i></span>
+<h1 class="login-title">¿Necesita ayuda?</h1>
+<p class="login-subtitle">
+    Si su cuenta fue bloqueada por el sistema o olvidó su contraseña, comuníquese con un administrador
+    para restaurar su acceso.
+</p>
+
+<a href="/" class="btn btn-login w-100">
+    <i class="bi bi-arrow-left me-2"></i>Volver al inicio de sesión
+</a>
+
+<p class="text-center small mt-4 mb-0" style="color: var(--ink-soft);">
+    Proyecto realizado por Jordan Alfonso Fernández Muñoz y Diego Alejandro Orellana Ibarra.
+</p>
+{% endblock %}

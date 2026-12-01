@@ -1,0 +1,77 @@
+header {
+    background-color: #fe8b17;
+}
+
+header .nav-link {
+    color: white;
+}
+
+header .nav-link.active {
+    background-color: #ffb266;
+    color: white;
+}
+
+.btn-primary {
+    background-color: #fe8b17;
+    border-color: #fe8b17;
+}
+
+.btn-primary:hover {
+    background-color: #ffb266;
+    border-color: #ffb266;
+}
+
+footer {
+    background-color: #fe8b17;
+}
+
+footer .text-body-secondary,
+footer .nav-link {
+    color: white;
+}
+
+footer .nav-link:hover {
+    color: #ffb266;
+}
+
+
+.card {
+    border: 1px solid #198754; /* Borde en color secundario */
+    box-shadow: 0px 4px 8px rgba(25, 135, 84, 0.3); /* Sombra ligera */
+}
+
+.card-title {
+    color: #198754; /* Color secundario para títulos */
+}
+
+/* Otros ajustes opcionales */
+.carousel .carousel-item img {
+    filter: brightness(0.9); /* Oscurece ligeramente las imágenes del carrusel */
+}
+
+.profile-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+
+}
+.profile-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+.profile-info {
+    text-align: left;
+}
+.profile-info p {
+    margin: 5px 0;
+}
+.profile-info strong {
+    color: #343a40;
+}

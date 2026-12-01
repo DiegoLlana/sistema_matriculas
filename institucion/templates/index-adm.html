@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Menú administrador{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* ---------- Banner ---------- */
+    .hero {
+        min-height: 280px;
+        display: flex;
+        align-items: flex-end;
+        padding: 2rem;
+        margin-bottom: 3rem;
+        border-radius: 20px;
+        overflow: hidden;
+        color: #ffffff;
+        background-color: var(--panel-bg);
+        background-image:
+            linear-gradient(180deg, rgba(13, 16, 40, 0.15) 0%, rgba(13, 16, 40, 0.78) 100%),
+            var(--hero-img);
+        background-size: cover;
+        background-position: center;
+    }
+
+    .hero h1 {
+        margin: 0 0 0.4rem;
+        font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+    }
+
+    .hero p {
+        margin: 0;
+        max-width: 34rem;
+        color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* ---------- Tarjetas de módulos ---------- */
+    .module-card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding: 1.5rem;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background-color: var(--surface);
+        color: var(--ink);
+        text-decoration: none;
+        transition: border-color 0.15s ease, background-color 0.2s ease;
+    }
+
+    .module-card:hover {
+        border-color: var(--accent);
+        color: var(--ink);
+    }
+
+    .module-icon {
+        width: 2.75rem;
+        height: 2.75rem;
+        margin-bottom: 0.75rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        font-size: 1.3rem;
+        background-color: var(--accent-tint);
+        color: var(--accent);
+    }
+
+    .module-card h3 {
+        margin: 0;
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+    }
+
+    .module-card p {
+        margin: 0 0 1rem;
+        color: var(--ink-soft);
+        line-height: 1.55;
+    }
+
+    .module-go {
+        margin-top: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--accent);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero" style="--hero-img: url('{% static "images/banner_admin.webp" %}');">
+    <div>
+        <h1>Panel de administración</h1>
+        <p>Gestione funcionarios, matrículas y cursos, y revise la actividad reciente del sistema.</p>
+    </div>
+</section>
+
+<section>
+    <h2 class="section-title">Módulos</h2>
+    <div class="row g-3 row-cols-1 row-cols-md-2">
+        <div class="col">
+            <a href="/gestion_funcionarios" class="module-card">
+                <span class="module-icon"><i class="bi bi-person-add"></i></span>
+                <h3>Gestión de funcionarios</h3>
+                <p>Cree, edite, vea y elimine funcionarios de la institución.</p>
+                <span class="module-go">Ingresar <i class="bi bi-arrow-right"></i></span>
+            </a>
+        </div>
+        <div class="col">
+            <a href="/gestion_matriculas" class="module-card">
+                <span class="module-icon"><i class="bi bi-person-badge"></i></span>
+                <h3>Gestión de matrículas</h3>
+                <p>Administre la matrícula de los alumnos.</p>
+                <span class="module-go">Ingresar <i class="bi bi-arrow-right"></i></span>
+            </a>
+        </div>
+        <div class="col">
+            <a href="/gestion_cursos" class="module-card">
+                <span class="module-icon"><i class="bi bi-people"></i></span>
+                <h3>Gestión de cursos</h3>
+                <p>Administre los cursos y periodos escolares.</p>
+                <span class="module-go">Ingresar <i class="bi bi-arrow-right"></i></span>
+            </a>
+        </div>
+        <div class="col">
+            <a href="/historial_adm" class="module-card">
+                <span class="module-icon"><i class="bi bi-list-task"></i></span>
+                <h3>Historial</h3>
+                <p>Vea las acciones recientes del sistema.</p>
+                <span class="module-go">Ingresar <i class="bi bi-arrow-right"></i></span>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

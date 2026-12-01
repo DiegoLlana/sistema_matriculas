@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestionar Cursos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
+    <script>
+        const CerrarSesion = () => {
+            Swal.fire({
+                title: "¿Cerrar sesion?",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Si",
+                cancelButtonText: "No"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = '/logout'
+                }
+            });
+        }
+
+        const BorrarCurso = (id) => {
+            Swal.fire({
+                title: "¿Esta Seguro de borrar el curso?",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Si",
+                cancelButtonText: "No"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = '/borrar_curso/' + id
+                }
+            });
+        }
+
+    </script>
+</head>
+
+<body>
+
+    {% load static %}
+    <nav class="py-2 bg-body-tertiary border-bottom">
+        <div class="container d-flex flex-wrap">
+            <ul class="nav me-auto">
+                <li class="nav-item"><a href="/menu_administrador" class="nav-link link-body-emphasis px-2">Inicio</a>
+                </li>
+                <li class="nav-item"><a href="/gestion_funcionarios" class="nav-link link-body-emphasis px-2 active"
+                        aria-current="page">Funcionarios</a></li>
+                <li class="nav-item"><a href="/gestion_matriculas"
+                        class="nav-link link-body-emphasis px-2">Matriculas</a></li>
+                <li class="nav-item"><a href="/gestion_cursos" class="nav-link link-body-emphasis px-2">Cursos</a></li>
+                <li class="nav-item"><a href="/historial_adm" class="nav-link link-body-emphasis px-2">Historial</a>
+                </li>
+                <li class="nav-item"><a href="/perfil_adm" class="nav-link link-body-emphasis px-2">Perfil</a></li>
+            </ul>
+            <ul class="nav">
+                <li class="nav-item"><a href="#" class="nav-link link-body-emphasis px-2"
+                        onclick="CerrarSesion()">Cerrar Sesion</a></li>
+            </ul>
+        </div>
+    </nav>
+    <header class="py-3 mb-4 border-bottom">
+        <div class="container d-flex flex-wrap justify-content-center">
+            <a href="/menu_administrador"
+                class="d-flex align-items-center mb-3 mb-lg-0 me-lg-auto link-body-emphasis text-decoration-none">
+                <span class="fs-4">FastDevelopment</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <div class="container mt-5 card p-4 shadow-sm">
+            {% if r2 %}
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <h5>{{ r2 }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endif %}
+            {% if r %}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <h5>{{ r }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endif %}
+            <nav class="nav nav-pills nav-fill mb-4">
+                <a class="nav-link active" id="nuevo-tab" href="#">Nuevo Curso</a>
+                <a class="nav-link" id="listar-tab" href="#">Listar Cursos</a>
+            </nav>
+            <div id="nueva-section">
+                <h2 class="text-center mb-4">Nuevo Curso</h2>
+                <div id="formulario-curso">
+                    <form action="/registrar_curso" method="post">
+                        {% csrf_token %}
+                        <div class="form-group mb-3">
+                            <label for="rut">NOMBRE DEL CURSO</label>
+                            <input type="text" class="form-control" id="rut" placeholder="1-A" name="txtcurso" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jefe-curso">Docente jefe</label>
+                            <select class="form-control" id="curso" name="cbojefe">
+                                <option value="" disabled selected>Seleccione un docente</option>
+                                {% for x in doc %}
+                                <option value="{{ x.id }}">{{ x.rut_funcionario }} | {{ x.nombre }} {{ x.apellido }} | {{ x.area }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <br/>
+                        <center><button type="submit" class="btn btn-primary btn-block form-check mb-3"
+                                id="crear-btn">Completar</button></center>
+                    </form>
+                </div>
+            </div>
+
+            <div id="listar-section" style="display: none;">
+                <h2 class="text-center mb-4">Listar Cursos</h2>
+                    {% if cur %}
+                    <table border="1" class="table table-hover text-center">
+                        <tr bgcolor="lightgray">
+                            <th>CURSO</th>
+                            <th>DOCENTE JEFE</th>
+                            <th>EDITAR</th>
+                            <th>ELIMINAR</th>
+                        </tr>
+    
+                    {% for x in cur %}    
+                        <tr class="align-middle">
+                            <td>{{ x.curso }}</td>
+                            <td>{{ x.funcionario }}</td>
+                            <td>
+                                <a href="/editar_curso/{{ x.id }}">
+                                <button type="button" class="btn btn-lg"><i class="bi bi-pencil"></i></button>
+                                </a>
+                            </td>
+                            <td>
+                                <button type="button" onClick="BorrarCurso('{{ x.id }}')" class="btn btn-lg">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                        
+                    </table>
+                    <br/>
+                
+                    {% endif %}
+                </div>
+                
+            </div>
+        </div>
+    </main>
+
+
+    <footer>
+        <div class="container">
+            <footer class="py-3 my-4">
+                <ul class="nav justify-content-center border-bottom pb-3 mb-3">
+                    <li class="nav-item"><a href="/menu_administrador"
+                            class="nav-link px-2 text-body-secondary">Inicio</a></li>
+                    <li class="nav-item"><a href="/gestion_funcionarios"
+                            class="nav-link px-2 text-body-secondary">Funcionarios</a></li>
+                    <li class="nav-item"><a href="/gestion_matriculas"
+                            class="nav-link px-2 text-body-secondary">Matriculas</a></li>
+                    <li class="nav-item"><a href="/gestion_cursos" class="nav-link px-2 text-body-secondary">Cursos</a>
+                    </li>
+                    <li class="nav-item"><a href="/historial_adm"
+                            class="nav-link px-2 text-body-secondary">Historial</a></li>
+                    <li class="nav-item"><a href="/perfil_adm" class="nav-link px-2 text-body-secondary">Perfil</a></li>
+                </ul>
+                <p class="text-center text-body-secondary">Desarrollado por: JORDAN FERNANDEZ, DIEGO ORELLANA.</p>
+            </footer>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const crearTab = document.getElementById("nuevo-tab");
+            const listarTab = document.getElementById("listar-tab");
+
+            const crearSection = document.getElementById("nueva-section");
+            const listarSection = document.getElementById("listar-section");
+
+            function showSection(activeTab) {
+                crearSection.style.display = "none";
+                listarSection.style.display = "none";
+
+                if (activeTab === "nuevo") {
+                    crearSection.style.display = "block";
+                } else if (activeTab === "listar") {
+                    listarSection.style.display = "block";
+                }
+            }
+
+            crearTab.addEventListener("click", function (e) {
+                e.preventDefault();
+                crearTab.classList.add("active");
+                listarTab.classList.remove("active");
+                showSection("nuevo");
+            });
+
+            listarTab.addEventListener("click", function (e) {
+                e.preventDefault();
+                listarTab.classList.add("active");
+                crearTab.classList.remove("active");
+                showSection("listar");
+            });
+
+            showSection("nuevo");
+        });
+    </script>
+</body>
+
+</html>

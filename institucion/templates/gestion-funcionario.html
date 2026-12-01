@@ -1,0 +1,353 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Funcionarios{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* Modal con la paleta del sistema */
+    .modal {
+        --bs-modal-bg: var(--surface);
+        --bs-modal-color: var(--ink);
+        --bs-modal-border-color: var(--line);
+        --bs-modal-border-radius: 16px;
+        --bs-modal-header-border-color: var(--line);
+        --bs-modal-footer-border-color: var(--line);
+        --bs-modal-padding: 1.5rem;
+    }
+
+    .modal-title {
+        letter-spacing: -0.02em;
+    }
+
+    .btn-soft {
+        padding: 0.6rem 1.25rem;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: transparent;
+        color: var(--ink-soft);
+        font-weight: 700;
+    }
+
+    .btn-soft:hover {
+        color: var(--ink);
+        border-color: var(--ink-soft);
+    }
+
+    .btn-icon-edit {
+        width: 2.25rem;
+        height: 2.25rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--ink-soft);
+        transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-icon-edit:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <h1 class="page-title">Funcionarios</h1>
+    <p class="page-subtitle">Cree, modifique y consulte los funcionarios de la institución.</p>
+</div>
+
+<div class="panel-card">
+    {% if r2 %}
+    <div class="alert alert-notice alert-dismissible fade show py-2 px-3" role="alert">
+        <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-check-circle-fill flex-shrink-0"></i>
+            <span>{{ r2 }}</span>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+    {% endif %}
+    {% if r %}
+    <div class="alert alert-error alert-dismissible fade show py-2 px-3" role="alert">
+        <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-exclamation-circle-fill flex-shrink-0"></i>
+            <span>{{ r }}</span>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+    </div>
+    {% endif %}
+
+    <nav class="nav nav-pills seg-tabs mb-4">
+        <a class="nav-link active" id="crear-tab" href="#">Crear</a>
+        <a class="nav-link" id="modificar-tab" href="#">Modificar</a>
+        <a class="nav-link" id="listar-tab" href="#">Listar</a>
+    </nav>
+
+    <!-- Crear -->
+    <div id="crear-section">
+        <h2 class="section-title">Crear funcionario</h2>
+
+        <div class="mb-4" style="max-width: 360px;">
+            <label for="tipo" class="form-label">Tipo de usuario</label>
+            <select class="form-select" id="tipo" name="tipo">
+                <option value="admin">Administrador</option>
+                <option value="docente">Docente</option>
+            </select>
+        </div>
+
+        <!-- Formulario administrador -->
+        <div id="formulario-admin" style="display: none;">
+            <form action="/registrar_admin" method="post">
+                {% csrf_token %}
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="rut" class="form-label">RUT</label>
+                        <input type="text" class="form-control" id="rut" placeholder="11111111-1" name="txtrutadm"
+                            required>
+                        <p class="field-hint">Sin puntos y con guión.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="email" class="form-label">Correo electrónico</label>
+                        <input type="email" class="form-control" id="email" placeholder="email@dominio.com"
+                            name="txtemaadm" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="nombre" class="form-label">Nombre</label>
+                        <input type="text" class="form-control" id="nombre" placeholder="Catalina" name="txtnomadm"
+                            required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="apellido" class="form-label">Apellido</label>
+                        <input type="text" class="form-control" id="apellido" placeholder="Orellana"
+                            name="txtapeadm" required>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-accent" id="crear-btn">Crear administrador</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Formulario docente -->
+        <div id="formulario-docente" style="display: none;">
+            <form action="/registrar_docente" method="post">
+                {% csrf_token %}
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="rut-docente" class="form-label">RUT</label>
+                        <input type="text" class="form-control" id="rut-docente" placeholder="11111111-1"
+                            name="txtrutdoc" required>
+                        <p class="field-hint">Sin puntos y con guión.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="email-docente" class="form-label">Correo electrónico</label>
+                        <input type="email" class="form-control" id="email-docente" placeholder="email@dominio.com"
+                            name="txtemadoc" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="nombres" class="form-label">Nombre</label>
+                        <input type="text" class="form-control" id="nombres" placeholder="Carlos" name="txtnomdoc"
+                            required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="apellidos" class="form-label">Apellido</label>
+                        <input type="text" class="form-control" id="apellidos" placeholder="Gómez" name="txtapedoc"
+                            required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="area" class="form-label">Área de trabajo</label>
+                        <select class="form-select" id="area" name="txtareadoc">
+                            <option value="Humanidades">Humanidades</option>
+                            <option value="Científico">Científico</option>
+                            <option value="Matemático">Matemático</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-accent" id="crear-docente-btn">Crear docente</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modificar -->
+    <div id="modificar-section" style="display: none;">
+        <h2 class="section-title">Modificar funcionario</h2>
+        <form action="{% url 'consultar_funcionario' %}" method="post" style="max-width: 420px;">
+            {% csrf_token %}
+            <label for="rut-consulta" class="form-label">RUT del funcionario</label>
+            <input type="text" class="form-control" id="rut-consulta" placeholder="11111111-1" name="txtconsulta"
+                required>
+            <p class="field-hint">Sin puntos y con guión. Al consultar podrá editar sus datos.</p>
+            <button type="submit" class="btn btn-accent mt-3">Consultar</button>
+        </form>
+    </div>
+
+    <!-- Listar -->
+    <div id="listar-section" style="display: none;">
+        <h2 class="section-title">Funcionarios registrados</h2>
+        {% if fun %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle data-table">
+                <thead>
+                    <tr>
+                        <th>RUT</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Tipo</th>
+                        <th>Correo</th>
+                        <th>Área</th>
+                        <th>Jefatura</th>
+                        <th class="text-end"><span class="visually-hidden">Acciones</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for x in fun %}
+                    <tr>
+                        <td>{{ x.rut_funcionario }}</td>
+                        <td>{{ x.nombre }}</td>
+                        <td>{{ x.apellido }}</td>
+                        <td>{{ x.tipo }}</td>
+                        <td><a href="mailto:{{ x.correo }}">{{ x.correo }}</a></td>
+                        <td>{{ x.area|default:"—" }}</td>
+                        <td>{{ x.jefatura|default:"—" }}</td>
+                        <td class="text-end text-nowrap">
+                            <button type="button" class="btn-icon-edit" data-bs-toggle="modal"
+                                data-bs-target="#editarModal" data-id="{{ x.id }}"
+                                data-rut="{{ x.rut_funcionario }}" data-nombre="{{ x.nombre }}"
+                                data-apellido="{{ x.apellido }}" data-correo="{{ x.correo }}"
+                                data-estado="{{ x.estado }}" aria-label="Editar funcionario" title="Editar">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button type="button" onClick="BorrarUsuario('{{ x.id }}')" class="btn-icon-danger"
+                                aria-label="Eliminar funcionario" title="Eliminar">
+                                <i class="bi bi-trash3"></i>
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">Aún no hay funcionarios para mostrar.</div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Modal: editar funcionario -->
+<div class="modal fade" id="editarModal" tabindex="-1" aria-labelledby="editarModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="editar-form" action="" method="post">
+            {% csrf_token %}
+            <div class="modal-header">
+                <h2 class="modal-title fs-5 fw-bold" id="editarModalLabel">Editar funcionario</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label for="editar-rut" class="form-label">RUT</label>
+                        <input type="text" class="form-control" id="editar-rut" name="rut_funcionario" required
+                            readonly>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="editar-nombre" class="form-label">Nombre</label>
+                        <input type="text" class="form-control" id="editar-nombre" name="txtnom" required>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="editar-apellido" class="form-label">Apellido</label>
+                        <input type="text" class="form-control" id="editar-apellido" name="txtape" required>
+                    </div>
+                    <div class="col-12">
+                        <label for="editar-correo" class="form-label">Correo electrónico</label>
+                        <input type="email" class="form-control" id="editar-correo" name="txtmail" required>
+                    </div>
+                    <div class="col-12">
+                        <label for="editar-estado" class="form-label">Estado del usuario</label>
+                        <select class="form-select" id="editar-estado" name="txtestado" required>
+                            <option value="" disabled>Seleccione un estado</option>
+                            <option value="ACTIVO">Activo</option>
+                            <option value="INACTIVO">Inactivo</option>
+                            <option value="BLOQUEADO">Bloqueado</option>
+                        </select>
+                        <p class="field-hint" id="editar-estado-hint"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-accent">Guardar cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    const BorrarUsuario = (rut) => {
+        const css = getComputedStyle(document.documentElement);
+        const v = (name) => css.getPropertyValue(name).trim();
+
+        Swal.fire({
+            title: "¿Eliminar funcionario?",
+            text: "Esta acción no se puede deshacer.",
+            icon: "warning",
+            showCancelButton: true,
+            reverseButtons: true,
+            confirmButtonText: "Sí, eliminar",
+            cancelButtonText: "Cancelar",
+            background: v('--surface'),
+            color: v('--ink'),
+            confirmButtonColor: v('--danger-ink'),
+            cancelButtonColor: v('--muted-btn')
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = '/borrar_usuario/' + rut;
+            }
+        });
+    };
+</script>
+<script>
+    // Modal de edición: se llena con los data-* del botón de lápiz de la fila
+    const editarModal = document.getElementById('editarModal');
+    const editarForm = document.getElementById('editar-form');
+    const estadoSelect = document.getElementById('editar-estado');
+    const estadoHint = document.getElementById('editar-estado-hint');
+
+    const estadoTextos = {
+        ACTIVO: 'Puede acceder a la plataforma con su RUT y contraseña.',
+        INACTIVO: 'Debe cambiar su contraseña antes de acceder a la plataforma.',
+        BLOQUEADO: 'No puede acceder a la plataforma.'
+    };
+
+    const mostrarEstado = () => {
+        estadoHint.textContent = estadoTextos[estadoSelect.value] || '';
+    };
+
+    editarModal.addEventListener('show.bs.modal', (event) => {
+        const btn = event.relatedTarget;
+        if (!btn) return;
+
+        editarForm.action = '/actualizar_funcionario/' + btn.dataset.id;
+        document.getElementById('editar-rut').value = btn.dataset.rut;
+        document.getElementById('editar-nombre').value = btn.dataset.nombre;
+        document.getElementById('editar-apellido').value = btn.dataset.apellido;
+        document.getElementById('editar-correo').value = btn.dataset.correo;
+
+        // Si el estado guardado no coincide con ninguna opción, queda sin seleccionar (obliga a elegir)
+        estadoSelect.value = (btn.dataset.estado || '').trim().toUpperCase();
+        if (estadoSelect.selectedIndex === -1) estadoSelect.value = '';
+        mostrarEstado();
+    });
+
+    estadoSelect.addEventListener('change', mostrarEstado);
+</script>
+<script src="{% static 'js/funciones.js' %}"></script>
+{% endblock %}
