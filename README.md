@@ -8,20 +8,6 @@ El sistema permite gestionar matrículas, estudiantes, apoderados, cursos y func
 
 ---
 
-## Tabla de contenidos
-
-- [Características](#-características)
-- [Tecnologías utilizadas](#-tecnologías-utilizadas)
-- [Estructura del proyecto](#-estructura-del-proyecto)
-- [Requisitos previos](#-requisitos-previos)
-- [Instalación](#-instalación)
-- [Configuración de la base de datos](#-configuración-de-la-base-de-datos)
-- [Primer acceso](#-primer-acceso)
-- [Roadmap](#-roadmap)
-- [Estado y consideraciones](#-estado-y-consideraciones)
-
----
-
 ## Características
 
 ### Autenticación y seguridad
